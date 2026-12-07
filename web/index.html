@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обследование ЛЭП</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="environment">Clover 2 · Gazebo</p>
+        <h1>Обследование ЛЭП</h1>
+      </div>
+      <div class="controls" aria-label="Управление миссией">
+        <button id="start" type="button" disabled>Старт</button>
+        <button id="stop" type="button" disabled>Стоп</button>
+        <button id="kill" type="button" disabled>Kill switch</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="mission" aria-label="Состояние миссии">
+      <span id="status" role="status">Подключение к ROS</span>
+      <span id="command-result" role="status"></span>
+    </section>
+    <div class="layout">
+      <section class="panel map-panel">
+        <header class="section-header">
+          <h2>Карта обследования</h2>
+          <span class="coordinates">aruco_map · м</span>
+        </header>
+        <div class="map-area">
+          <canvas id="map" aria-label="Карта ArUco, проводов и обнаруженных опор">
+            Карта требует поддержки Canvas. Результаты обследования доступны в таблице.
+          </canvas>
+        </div>
+        <ul class="legend">
+          <li><i class="swatch marker"></i>Маркер ArUco</li>
+          <li><i class="swatch wire"></i>Провод</li>
+          <li><i class="swatch tower"></i>Обнаруженная опора</li>
+        </ul>
+        <ul id="map-towers" class="map-towers" aria-label="Подписи обнаруженных опор"></ul>
+        <p id="map-message" class="empty" role="status" hidden></p>
+      </section>
+      <section class="panel results-panel">
+        <header class="section-header">
+          <div>
+            <h2>Изоляторы</h2>
+            <p id="count" class="coordinates">Найдено 0 из 12</p>
+          </div>
+          <a class="download" href="/api/snapshot" download="snapshot.json">Скачать JSON</a>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Опора</th><th scope="col">X, м</th><th scope="col">Y, м</th><th scope="col">№</th><th scope="col">Цвет</th><th scope="col">Состояние</th></tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+          <p id="empty" class="empty">Ожидаем результаты обследования.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
